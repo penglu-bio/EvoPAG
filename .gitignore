@@ -1,0 +1,19 @@
+# User outputs and local model files
+example_output/
+evopag_results/
+results/
+*.log
+*.out
+*.err
+
+# Do not commit external/private datasets or extra model weights
+models/
+*.pth
+
+# Python build/cache files
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/

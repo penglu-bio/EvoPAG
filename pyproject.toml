@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evopag"
+version = "0.1.0rc2"
+description = "Evolution-inspired Peptide Assembly Grammar"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+authors = [
+  {name = "Peng Lu"}
+]
+dependencies = [
+  "torch>=2.2,<2.6",
+  "fair-esm==2.0.0",
+  "numpy>=1.24",
+  "lppack @ git+https://github.com/yuernestliu/lppack.git@d522eb9b498eb88dcb937d61cd0f0a976d3564ca"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+evopag = "evopag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evopag*"]
+
+[tool.setuptools.package-data]
+evopag = ["checkpoints/*.pt"]
